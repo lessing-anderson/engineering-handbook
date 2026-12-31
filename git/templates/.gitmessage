@@ -1,0 +1,30 @@
+
+# <type>[optional scope][optional !]: <description>
+# Example: feat(ingestion): add incremental loads
+# English, lowercase type and scope, lowercase imperative verb.
+# Preserve proper names and acronyms. No final period.
+# Prefer 50 characters, maximum 72 including the prefix.
+#
+# Separate sections with blank lines.
+# Optional body: explain what changed and why. Wrap around 72.
+#
+# Optional footers:
+# Refs: #123
+# BREAKING CHANGE: explain the incompatibility and migration
+# Signal breaking changes with ! before the colon, the footer, or both.
+#
+# Permanent types:
+# feat      New functionality
+# fix       Bug fix
+# docs      Documentation
+# style     Formatting only
+# refactor  Restructuring without behavior changes
+# perf      Performance improvement
+# test      New or corrected tests
+# build     Build system or dependencies
+# ci        CI/CD
+# chore     Other maintenance
+# revert    Undo a previous change
+#
+# Temporary only:
+# wip       Personal branch checkpoints. Exclude from main and releases.
