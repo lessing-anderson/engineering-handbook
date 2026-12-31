@@ -6,12 +6,12 @@ Git recommends a short summary on the first line, followed by a blank line and f
 
 I follow this specification in my projects because it promotes consistency, improves the readability of commit history, and facilitates integration with existing development tools.
 
-[Format](#message-format) · [Writing](#writing-conventions) · [Types](#permanent-types) · [Scopes](#choosing-a-scope) · [WIP](#temporary-checkpoints) · [Breaking changes](#breaking-changes-and-releases) · [Template](#install-the-template)
+[Format](#message-format) · [Examples](#additional-examples) · [Writing](#writing-conventions) · [Types](#permanent-types) · [Scopes](#choosing-a-scope) · [WIP](#temporary-checkpoints)
 
 ## Message format
 
 ```text
-<type>[optional scope][optional !]: <description>
+<type>[optional (scope)][optional !]: <description>
 
 [optional body]
 
@@ -30,6 +30,32 @@ For example, `fix(ingestion): prevent duplicate orders on retry` is a complete m
 | Footers | Optional unless a breaking change lacks `!` | Record structured information such as issue references or migration guidance. |
 
 A blank line separates the subject from the body and the footer block from the preceding section.
+
+### Additional examples
+
+Most commits can be described with a single subject line. A body or footer may provide additional context when necessary.
+
+**Body and issue reference**
+
+```text
+fix(transformation): prevent duplicate sales records
+
+Deduplicate records using the business key and ingestion timestamp
+to prevent inconsistencies during pipeline reprocessing.
+
+Refs: #123
+```
+
+**Breaking change**
+
+```text
+feat(customers)!: change customer identifier type
+
+BREAKING CHANGE: customer_id is now a string instead of an integer.
+Downstream consumers must update their schema definitions.
+```
+
+Breaking changes indicate incompatible modifications to an existing interface or contract and must be identified using `!`, a `BREAKING CHANGE:` footer, or both.
 
 ## Writing conventions
 
@@ -53,7 +79,7 @@ Conventional Commits explicitly defines the semantics of `feat` and `fix` while 
 
 I adopt the following 11 widely recognized commit types to maintain consistency across projects and compatibility with established development tools.
 
-These types are supported by both Commitlint and Commitizen. They also correspond to the complete set defined by `@commitlint/config-conventional`, a predefined configuration for Commitlint, a tool that validates commit messages against configurable rules.
+These types are supported by both Commitlint and Commitizen, two widely recognized tools in the Conventional Commits ecosystem that support commit message validation. They also correspond to the complete set defined by `@commitlint/config-conventional`, a predefined configuration for Commitlint.
 
 | Type | Use for | Example |
 | --- | --- | --- |
@@ -97,116 +123,10 @@ These checkpoints may be pushed to a personal remote branch. Once a change stand
 
 The conventional Commitlint preset excludes `wip`. Validation may need a specific exception for personal branches. Checkpoints must never drive release versions or appear in changelogs.
 
-## Body and footers
-
-The subject identifies the change. A body is useful when the reason for a decision would otherwise disappear from the history.
-
-```text
-fix(transformation): prevent duplicate sales records
-
-Retries can deliver the same sale twice. Keep the record with the
-latest ingestion timestamp for each business key so that retries
-preserve corrections.
-
-Refs: #123
-```
-
-Footer syntax, Git parsing, and issue tracking follow different rules.
-
-- **Conventional Commits** defines a footer as a token, a separator (`: ` or ` #`), and a value. Multiword tokens use hyphens, with a special exception for `BREAKING CHANGE`. Values can span lines until another valid footer begins.
-- **Git trailers** are structured lines that Git can parse with `git interpret-trailers`. Conventional Commits extends this syntax, so the two parsers may recognize different lines.
-- **Issue tracking** depends on the hosting platform. I use `Refs: #123` for context. On GitHub, `Fixes #123` in a commit message can close the issue when the commit reaches the default branch.
-
-## Breaking changes and releases
-
-A change is breaking when existing consumers must adapt to keep using a published interface. Examples include removing a library function, renaming a configuration key, or changing a public API or data contract. An internal database migration that preserves the contract need not affect consumers.
-
-Any type can signal a breaking change. When the subject alone explains the incompatibility, `!` is sufficient.
-
-```text
-fix(api)!: reject unsigned requests
-```
-
-I include a footer when consumers need migration instructions. The uppercase footer token can be `BREAKING CHANGE:` or `BREAKING-CHANGE:`. With this footer, the subject's `!` is optional.
-
-```text
-feat(customers)!: change customer identifier type
-
-BREAKING CHANGE: customer_id is now a string instead of an integer.
-Downstream consumers must update their schema definitions.
-```
-
-For a stable public API under Semantic Versioning 2.0.0, a typical release policy uses the highest applicable increment.
-
-| Change | Increment | Example from 2.3.4 |
-| --- | --- | --- |
-| Compatible bug fix (`fix`) | PATCH | 2.3.5 |
-| Compatible feature (`feat`) | MINOR | 2.4.0 |
-| Breaking change of any type | MAJOR | 3.0.0 |
-
-Projects in initial development (`0.x`) may use a different policy. Version changes and publication require a release process. A commit message alone triggers neither.
-
-## Install the template
-
-The [commit template](../templates/.gitmessage) puts reminders in the editor during an ordinary interactive `git commit`. It provides guidance without validating the message. Using `git commit -m` bypasses the editor.
-
-With the default comment character (`#`) and default cleanup for edited messages (`strip`), Git removes the instructional comments. A custom comment character or a cleanup mode such as `verbatim` can leave them in the message.
-
-### Configuration
-
-Run from the handbook root. Choose one setting. The local command requires a Git checkout and applies only to that repository. The global command points repositories without an override to this same file, so the template needs a stable path.
-
-Bash on Linux or macOS (in Git Bash on Windows, substitute `$(pwd -W)` for `$PWD`):
-
-```bash
-git config commit.template "$PWD/git/templates/.gitmessage"
-# Alternatively, for your user account:
-git config --global commit.template "$PWD/git/templates/.gitmessage"
-```
-
-PowerShell on Windows:
-
-```powershell
-$template = (Resolve-Path -LiteralPath './git/templates/.gitmessage').Path
-git config commit.template "$template"
-# Alternatively, for your user account:
-git config --global commit.template "$template"
-```
-
-### Verification and removal
-
-Inspect the effective value and its source, then check individual scopes as needed.
-
-```bash
-git config --show-origin --get commit.template
-git config --local --get commit.template
-git config --global --get commit.template
-```
-
-Remove only the setting you intend to clear. Removing a local override can expose the global value again.
-
-```bash
-git config --local --unset commit.template
-# Or remove the user setting:
-git config --global --unset commit.template
-```
-
-## Optional automation
-
-| Tool | Role |
-| --- | --- |
-| Commitizen | Prompts the author to compose a structured message. |
-| Commitlint | Checks messages against configured rules. |
-| pre-commit | Can run validation through a `commit-msg` hook. |
-| semantic-release | Can determine versions and publish releases. |
-| Release Please | Prepares release pull requests with version and changelog updates. |
-
-The type list, length limits, and temporary checkpoint policy need separate configuration where applicable. Using a shared type list does not imply that every preset rule matches these conventions.
-
 ## References
 
-- Specifications — [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), [SemVer](https://semver.org/)
-- Git — [commit](https://git-scm.com/docs/git-commit), [config](https://git-scm.com/docs/git-config), [interpret-trailers](https://git-scm.com/docs/git-interpret-trailers)
-- Writing and issues — [Chris Beams on commit messages](https://cbea.ms/git-commit/), [GitHub issue linking](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
-- Authoring and checks — [Commitlint](https://commitlint.js.org/), [conventional preset](https://raw.githubusercontent.com/conventional-changelog/commitlint/master/@commitlint/config-conventional/src/index.ts), [Commitizen](https://commitizen-tools.github.io/commitizen/), [pre-commit](https://pre-commit.com/)
-- Releases — [semantic-release](https://semantic-release.gitbook.io/), [Release Please](https://github.com/googleapis/release-please)
+- [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) — message structure, commit types, and breaking changes.
+- [Git — git commit](https://git-scm.com/docs/git-commit) — subject and body layout.
+- [Chris Beams — How to Write a Git Commit Message](https://cbea.ms/git-commit/) — imperative wording and line length recommendations.
+- [Commitlint — conventional preset](https://raw.githubusercontent.com/conventional-changelog/commitlint/master/@commitlint/config-conventional/src/index.ts) — the 11 types allowed by the `type-enum` rule.
+- [Commitizen — Conventional Commits implementation](https://raw.githubusercontent.com/commitizen-tools/commitizen/master/commitizen/cz/conventional_commits/conventional_commits.py) — types accepted by the message validation pattern.
