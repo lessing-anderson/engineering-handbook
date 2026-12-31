@@ -119,7 +119,7 @@ I reserve `wip` for unfinished work on personal branches, for example when synch
 wip: continue ingestion pipeline implementation
 ```
 
-These checkpoints may be pushed to a personal remote branch. Once a change stands on its own, I give it a meaningful message. I [consolidate temporary commits](merge-strategies.md#interactive-rebase) when needed and keep them off shared integration branches and out of the final history of `main`.
+These checkpoints may be pushed to a personal remote branch. Once a change stands on its own, I give it a meaningful message. I consolidate temporary commits when needed and keep them off shared integration branches and out of the final history of `main`.
 
 The conventional Commitlint preset excludes `wip`. Validation may need a specific exception for personal branches. Checkpoints must never drive release versions or appear in changelogs.
 

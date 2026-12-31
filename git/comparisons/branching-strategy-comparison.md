@@ -1,4 +1,4 @@
-# Branching strategies
+# Branching strategy comparison
 
 Git leaves each project to decide where changes come together and which revision is safe to release. The most useful distinction is whether the team can keep shipping from the latest integrated code while other work continues.
 
@@ -12,8 +12,6 @@ Git leaves each project to decide where changes come together and which revision
 ## My approach
 
 **GitHub Flow is my default for personal projects.** I work on a focused branch and review the complete change in a pull request before integrating it into `main`. For a documentation update or a pipeline change that can ship independently, a second permanent branch would give me another copy to keep in sync without solving a release problem.
-
-My [integration workflow](merge-strategies.md#personal-workflow) covers how I prepare and merge a pull request.
 
 ## Strategy overview
 

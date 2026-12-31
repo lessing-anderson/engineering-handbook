@@ -2,18 +2,30 @@
 
 This section covers how projects organize work across branches, document changes, and preserve history in Git. The guides distinguish Git behavior from team practices and personal conventions.
 
-## Guides
+## Directory guide
 
-| Guide | Scope |
+### `best-practices/`
+
+| Topic | Coverage |
 | --- | --- |
-| [Branching strategies](best-practices/branching-strategies.md) | How Git Flow, GitHub Flow, and Trunk-Based Development handle integration and releases. |
-| [Branch naming](best-practices/branch-naming.md) | Descriptive branch names and Git's rules for valid names. |
-| [Commit messages](best-practices/commit-messages.md) | Atomic commits, message structure, and breaking changes. |
-| [Merge strategies](best-practices/merge-strategies.md) | History cleanup and the effects of integration methods on commit identity and traceability. |
+| Branch naming | Git naming rules, personal conventions, and examples. |
+| Commit messages | Conventional Commits, writing conventions, and examples of breaking changes. |
+| Personal merge workflow | Squash and Merge, optional history cleanup, and pushing a personal branch. |
 
-## Template
+### `templates/`
 
-The [commit message template](templates/.gitmessage) provides prompts in the Git commit editor. The [setup guide](best-practices/commit-messages.md#install-the-template) covers repository and user settings.
+| Topic | Coverage |
+| --- | --- |
+| Commit message template | Prompts for the subject, body, and footers, plus separate lists of permanent and temporary commit types. |
+
+### `comparisons/`
+
+These longer guides compare strategies through practical scenarios and explain when the trade-offs justify a change in workflow.
+
+| Topic | Coverage |
+| --- | --- |
+| Branching strategy comparison | Git Flow, GitHub Flow, and Trunk-Based Development across different release scenarios. |
+| Merge strategy comparison | Commit graphs, trade-offs between integration methods, and risks of rewriting published history. |
 
 ## References
 
