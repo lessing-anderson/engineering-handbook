@@ -12,10 +12,17 @@ This section covers how projects organize work across branches, document changes
 | Commit messages | Conventional Commits, writing conventions, and examples of breaking changes. |
 | Personal merge workflow | Squash and Merge, optional history cleanup, and pushing a personal branch. |
 
+### `configuration/`
+
+| Topic | Coverage |
+| --- | --- |
+| Git configuration | Personal settings for the initial branch, VS Code editor, and three-way conflict markers. |
+
 ### `templates/`
 
 | Topic | Coverage |
 | --- | --- |
+| Git configuration template | Reusable defaults for `main`, `code --wait`, and `diff3`. |
 | Commit message template | Prompts for the subject, body, and footers, plus separate lists of permanent and temporary commit types. |
 
 ### `tooling/`
