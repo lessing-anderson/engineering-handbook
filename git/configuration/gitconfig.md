@@ -1,5 +1,16 @@
 # Git configuration
 
+## Commit identity
+
+On a new machine, I set the name and email address Git records in my commits. Without explicit values, Git may infer an unintended identity or fail to create a commit. The name is a display name, independent of the account used to sign in to a Git host.
+
+Replace both examples with the identity you want visible in the commit history.
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
 ## Personal configuration
 
 ### Default branch
@@ -50,6 +61,7 @@ timeout = 60
 
 ## References
 
+- [Git commit](https://git-scm.com/docs/git-commit) — author and committer identity.
 - [Git init](https://git-scm.com/docs/git-init) — initial branch name.
 - [VS Code command line](https://code.visualstudio.com/docs/configure/command-line) — behavior of `--wait`.
 - [Git merge](https://git-scm.com/docs/git-merge) — conflict markers and the `diff3` style.

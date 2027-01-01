@@ -16,13 +16,13 @@ This section covers how projects organize work across branches, document changes
 
 | Topic | Coverage |
 | --- | --- |
-| Git configuration | Personal settings for the initial branch, VS Code editor, and three-way conflict markers. |
+| Git configuration | Commit identity, initial branch, VS Code editor, and three-way conflict markers. |
 
 ### `templates/`
 
 | Topic | Coverage |
 | --- | --- |
-| Git configuration template | Reusable defaults for `main`, `code --wait`, and `diff3`. |
+| Git configuration template | Commented identity examples and reusable defaults for `main`, `code --wait`, and `diff3`. |
 | Commit message template | Prompts for the subject, body, and footers, plus separate lists of permanent and temporary commit types. |
 
 ### `tooling/`
