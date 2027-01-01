@@ -18,6 +18,12 @@ This section covers how projects organize work across branches, document changes
 | --- | --- |
 | Commit message template | Prompts for the subject, body, and footers, plus separate lists of permanent and temporary commit types. |
 
+### `tooling/`
+
+| Topic | Coverage |
+| --- | --- |
+| Commit automation | Manual commit messages, optional Git templates, and when to consider Commitizen or Commitlint. |
+
 ### `comparisons/`
 
 These longer guides compare strategies through practical scenarios and explain when the trade-offs justify a change in workflow.
