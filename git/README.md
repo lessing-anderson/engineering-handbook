@@ -22,6 +22,7 @@ This section covers how projects organize work across branches, document changes
 
 | Topic | Coverage |
 | --- | --- |
+| Git clients | Everyday Git operations, history, blame, and conflict resolution in VS Code, plus interactive rebase in the Git CLI. |
 | Commit automation | Manual commit messages, optional Git templates, and when to consider Commitizen or Commitlint. |
 
 ### `comparisons/`
